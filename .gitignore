@@ -8,3 +8,9 @@ node_modules
 tsconfig.tsbuildinfo
 .prisma-composer/
 .alchemy/
+.vercel
+.env*
+.claude
+.agents
+.cursor
+.devin

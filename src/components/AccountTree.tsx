@@ -96,7 +96,7 @@ export default function AccountTree({
 
   if (nodes.length === 0) {
     return (
-      <p className="text-sm text-navy-300 px-2 py-4">ยังไม่มีรายการบัญชี เริ่มเพิ่มรายการระดับ 1 ได้เลย</p>
+      <p className="text-sm text-navy-300 px-2 py-4">ยังไม่มีรายการบัญชี</p>
     );
   }
 
