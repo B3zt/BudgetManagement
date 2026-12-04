@@ -315,20 +315,12 @@ export default function AccountsPage() {
                     )}
                   </div>
 
-                  {selected.level < 5 && (
-                    <button
-                      onClick={() => { setFormError(null); setPanelMode("create-child"); }}
-                      className="text-sm font-medium text-navy-700 hover:text-navy-900 flex items-center gap-1"
-                    >
-                      + เพิ่มรายการย่อยภายใต้ {selected.code}
-                    </button>
-                  )}
-
                   {children.length > 0 && (
                     <div className="bg-white rounded-md border border-line overflow-hidden">
                       <table className="w-full text-sm">
                         <thead>
                           <tr className="bg-navy-50 text-left text-xs text-navy-500">
+                            <th className="px-4 py-2.5 font-medium w-16">ลำดับ</th>
                             <th className="px-4 py-2.5 font-medium">รหัสบัญชี</th>
                             <th className="px-4 py-2.5 font-medium">ชื่อบัญชีของสำนักงาน</th>
                             <th className="px-4 py-2.5 font-medium">รหัส GFMIS</th>
@@ -336,12 +328,13 @@ export default function AccountsPage() {
                           </tr>
                         </thead>
                         <tbody>
-                          {children.map((c) => (
+                          {children.map((c, i) => (
                             <tr
                               key={c.id}
                               onClick={() => { setSelectedId(c.id); setPanelMode("detail"); setFormError(null); }}
                               className="border-t border-line cursor-pointer hover:bg-navy-50"
                             >
+                              <td className="px-4 py-2.5 text-xs text-navy-500">{i + 1}</td>
                               <td className="px-4 py-2.5 font-mono text-xs text-navy-700">{c.code}</td>
                               <td className="px-4 py-2.5">{c.nameOffice}</td>
                               <td className="px-4 py-2.5 font-mono text-xs text-navy-500">{c.gfmisCode || "—"}</td>
