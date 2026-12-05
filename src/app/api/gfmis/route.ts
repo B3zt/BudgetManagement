@@ -5,9 +5,13 @@ export const dynamic = "force-dynamic";
 
 // GET /api/gfmis - รายการผังบัญชี GFMIS ทั้งหมด (ใช้เป็นตัวเลือกใน selection box)
 export async function GET() {
-  const db = getDb();
-  const items = await db.orm.public.GfmisAccount.orderBy((m) => m.code.asc()).all();
-  return NextResponse.json({ data: items, total: items.length });
+  try {
+    const db = getDb();
+    const items = await db.orm.public.GfmisAccount.orderBy((m) => m.code.asc()).all();
+    return NextResponse.json({ data: items, total: items.length });
+  } catch (err) {
+    return NextResponse.json({ error: (err as Error)?.message ?? String(err) }, { status: 500 });
+  }
 }
 
 // POST /api/gfmis - เพิ่มรหัส/ชื่อบัญชี GFMIS ใหม่เข้าตารางอ้างอิง

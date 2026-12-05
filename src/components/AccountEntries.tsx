@@ -27,14 +27,20 @@ export default function AccountEntries({ accountId, accountCode }: { accountId: 
     setForm(emptyForm());
     setError(null);
     fetch(`/api/account-entries?accountId=${accountId}`)
-      .then((r) => r.json())
-      .then((json) => setEntries(json.data ?? []))
-      .catch(() => setEntries([]));
+      .then(async (r) => {
+        const json = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(json.error || "โหลดรายการไม่สำเร็จ (ตรวจว่า migrate ฐานข้อมูลแล้ว)");
+        setEntries(json.data ?? []);
+      })
+      .catch((e) => {
+        setEntries([]);
+        setError(e instanceof Error ? e.message : "โหลดรายการไม่สำเร็จ");
+      });
   }, [accountId]);
 
   useEffect(() => {
     fetch("/api/gfmis")
-      .then((r) => r.json())
+      .then((r) => r.json().catch(() => ({})))
       .then((json) => setGfmisList(json.data ?? []))
       .catch(() => setGfmisList([]));
   }, []);
@@ -65,8 +71,8 @@ export default function AccountEntries({ accountId, accountCode }: { accountId: 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form.id ? payload : { ...payload, accountId }),
       });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error || "บันทึกไม่สำเร็จ");
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || "บันทึกไม่สำเร็จ (ตรวจว่า migrate ฐานข้อมูลแล้ว)");
       const saved: AccountEntry = json.data;
       setEntries((prev) =>
         (form.id ? prev.map((x) => (x.id === saved.id ? saved : x)) : [...prev, saved]).sort((a, b) =>

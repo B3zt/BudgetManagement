@@ -6,11 +6,18 @@ export const dynamic = "force-dynamic";
 
 // GET /api/account-entries?accountId=... - รายการบัญชีภายใต้หัวข้อ (ไม่ระบุ accountId = ทั้งหมด)
 export async function GET(req: NextRequest) {
-  const db = getDb();
-  const accountId = new URL(req.url).searchParams.get("accountId");
-  const base = db.orm.public.AccountEntry;
-  const items = await (accountId ? base.where({ accountId }) : base).orderBy((m) => m.accountNo.asc()).all();
-  return NextResponse.json({ data: items, total: items.length });
+  try {
+    const db = getDb();
+    const accountId = new URL(req.url).searchParams.get("accountId");
+    const base = db.orm.public.AccountEntry;
+    const items = await (accountId ? base.where({ accountId }) : base).orderBy((m) => m.accountNo.asc()).all();
+    return NextResponse.json({ data: items, total: items.length });
+  } catch (err) {
+    return NextResponse.json(
+      { error: `อ่านฐานข้อมูลไม่ได้ (ตรวจว่า migrate แล้ว): ${(err as Error)?.message ?? err}` },
+      { status: 500 }
+    );
+  }
 }
 
 // POST - เพิ่มรายการบัญชีภายใต้หัวข้อ (ระดับใดก็ได้)
