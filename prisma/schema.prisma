@@ -32,8 +32,6 @@ model ChartOfAccount {
   // ชื่อบัญชีของสำนักงาน
   nameOffice String
 
-  // รหัสบัญชี เลข 9 หลัก (ไม่บังคับ) — ต่างจาก code ที่เป็น "หัวข้อที่" เช่น 1.1.1
-  accountNo String?
 
   // รหัสบัญชี GFMIS (เลือกจาก GfmisAccount)
   gfmisCode String?
@@ -54,8 +52,35 @@ model ChartOfAccount {
   disbursements       Disbursement[]
   disbursementEntries DisbursementEntry[]
 
+  entries AccountEntry[]
+
   @@index([parentId])
   @@index([gfmisCode])
+}
+
+// รายการบัญชีภายใต้หัวข้อ (ChartOfAccount) — หนึ่งหัวข้อมีได้หลายรายการ เช่น หัวข้อ 1.1.1.1 มี 110101100 เงินสด
+model AccountEntry {
+  id String @id @default(cuid())
+
+  account   ChartOfAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  accountId String
+
+  // รหัสบัญชี เลข 9 หลัก (ไม่ซ้ำกัน)
+  accountNo String @unique
+
+  // ชื่อบัญชี เช่น เงินสด
+  name String
+
+  // รหัสและชื่อบัญชีตามผังบัญชี GFMIS (เลือกจากตารางอ้างอิง)
+  gfmisCode String?
+  gfmisName String?
+
+  note String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([accountId])
 }
 
 // รายการเบิกจ่ายจริงต่อบัญชี ต่อเดือน (ใช้ทำรายงานรายเดือน/รายไตรมาส และรายงาน 4 หมวด)

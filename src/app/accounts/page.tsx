@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import AccountTree from "@/components/AccountTree";
+import AccountEntries from "@/components/AccountEntries";
 import AccountForm, { AccountFormValues } from "@/components/AccountForm";
 import type { AccountNode, ChartOfAccount } from "@/lib/types";
 import { buildTree, sortByCode, codeLevel } from "@/lib/accountUtils";
@@ -52,7 +53,6 @@ export default function AccountsPage() {
       .filter(
         (a) =>
           a.code.includes(q) ||
-          a.accountNo?.includes(q) ||
           a.nameOffice.toLowerCase().includes(q) ||
           a.gfmisCode?.toLowerCase().includes(q) ||
           a.gfmisName?.toLowerCase().includes(q)
@@ -275,10 +275,6 @@ export default function AccountsPage() {
                         <dd className="font-mono">{selected.code}</dd>
                       </div>
                       <div>
-                        <dt className="text-xs text-navy-500 mb-0.5">รหัสบัญชี</dt>
-                        <dd className="font-mono">{selected.accountNo || "—"}</dd>
-                      </div>
-                      <div>
                         <dt className="text-xs text-navy-500 mb-0.5">รหัสบัญชี GFMIS</dt>
                         <dd className="font-mono">{selected.gfmisCode || "—"}</dd>
                       </div>
@@ -324,6 +320,8 @@ export default function AccountsPage() {
                     )}
                   </div>
 
+                  <AccountEntries accountId={selected.id} accountCode={selected.code} />
+
                   {codeLevel(selected.code) < 5 && (
                     <button
                       onClick={() => { setFormError(null); setPanelMode("create-child"); }}
@@ -340,7 +338,6 @@ export default function AccountsPage() {
                           <tr className="bg-navy-50 text-left text-xs text-navy-500">
                             <th className="px-4 py-2.5 font-medium w-16">ลำดับ</th>
                             <th className="px-4 py-2.5 font-medium">หัวข้อที่</th>
-                            <th className="px-4 py-2.5 font-medium">รหัสบัญชี</th>
                             <th className="px-4 py-2.5 font-medium">ชื่อบัญชีของสำนักงาน</th>
                             <th className="px-4 py-2.5 font-medium">รหัส GFMIS</th>
                             <th className="px-4 py-2.5 font-medium">ชื่อบัญชี GFMIS</th>
@@ -355,7 +352,6 @@ export default function AccountsPage() {
                             >
                               <td className="px-4 py-2.5 text-xs text-navy-500">{i + 1}</td>
                               <td className="px-4 py-2.5 font-mono text-xs text-navy-700">{c.code}</td>
-                              <td className="px-4 py-2.5 font-mono text-xs text-navy-500">{c.accountNo || "—"}</td>
                               <td className="px-4 py-2.5">{c.nameOffice}</td>
                               <td className="px-4 py-2.5 font-mono text-xs text-navy-500">{c.gfmisCode || "—"}</td>
                               <td className="px-4 py-2.5 text-navy-700">{c.gfmisName || "—"}</td>

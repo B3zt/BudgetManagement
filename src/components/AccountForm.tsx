@@ -2,11 +2,10 @@
 
 import { useEffect, useState } from "react";
 import type { AccountNode, ChartOfAccount, GfmisAccount } from "@/lib/types";
-import { suggestNextCode, isValidAccountCode, isValidAccountNo, codeLevel } from "@/lib/accountUtils";
+import { suggestNextCode, isValidAccountCode, codeLevel } from "@/lib/accountUtils";
 
 export interface AccountFormValues {
   code: string;
-  accountNo: string;
   nameOffice: string;
   gfmisCode: string;
   gfmisName: string;
@@ -37,7 +36,6 @@ export default function AccountForm({
 
   const [values, setValues] = useState<AccountFormValues>({
     code: mode === "create" ? suggested : account?.code ?? "",
-    accountNo: account?.accountNo ?? "",
     nameOffice: account?.nameOffice ?? "",
     gfmisCode: account?.gfmisCode ?? "",
     gfmisName: account?.gfmisName ?? "",
@@ -59,9 +57,6 @@ export default function AccountForm({
   const codeError = mode === "create" && values.code && !isValidAccountCode(values.code)
     ? "รูปแบบรหัสไม่ถูกต้อง เช่น 1.1.1.1.1"
     : null;
-
-  const accountNoError =
-    values.accountNo.trim() && !isValidAccountNo(values.accountNo) ? "รหัสบัญชีต้องเป็นตัวเลข 9 หลัก" : null;
 
   const handleSelectGfmis = (code: string) => {
     const match = gfmisList.find((g) => g.code === code);
@@ -93,7 +88,7 @@ export default function AccountForm({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (codeError || accountNoError) return;
+    if (codeError) return;
     onSubmit(values);
   };
 
@@ -134,20 +129,6 @@ export default function AccountForm({
             <p className="text-xs text-navy-500 mt-1">ระดับของรายการ: {codeLevel(values.code)} (นับจากหัวข้อที่)</p>
           )}
           {codeError && <p className="text-xs text-bad mt-1">{codeError}</p>}
-        </div>
-
-        <div className="col-span-2">
-          <label className="block text-xs font-medium text-navy-500 mb-1">รหัสบัญชี (ตัวเลข 9 หลัก)</label>
-          <input
-            type="text"
-            inputMode="numeric"
-            maxLength={9}
-            value={values.accountNo}
-            onChange={(e) => setValues((v) => ({ ...v, accountNo: e.target.value.replace(/\D/g, "").slice(0, 9) }))}
-            className="w-full font-mono text-sm rounded border border-line px-3 py-2 focus:outline-none focus:ring-1 focus:ring-brass-500"
-            placeholder="เช่น 520101001"
-          />
-          {accountNoError && <p className="text-xs text-bad mt-1">{accountNoError}</p>}
         </div>
 
         <div className="col-span-2">

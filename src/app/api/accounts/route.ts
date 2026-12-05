@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/prisma";
-import { isValidAccountCode, isValidAccountNo, codeLevel, parentCodeOf, sortByCode } from "@/lib/accountUtils";
+import { isValidAccountCode, codeLevel, parentCodeOf, sortByCode } from "@/lib/accountUtils";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +16,7 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   const db = getDb();
   const body = await req.json();
-  const { code, nameOffice, gfmisCode, note, accountNo } = body;
+  const { code, nameOffice, gfmisCode, note } = body;
 
   if (!code || !isValidAccountCode(code)) {
     return NextResponse.json(
@@ -26,11 +26,6 @@ export async function POST(req: NextRequest) {
   }
   if (!nameOffice || !nameOffice.trim()) {
     return NextResponse.json({ error: "กรุณาระบุชื่อบัญชีของสำนักงาน" }, { status: 400 });
-  }
-
-  const accountNoValue = String(accountNo ?? "").trim();
-  if (accountNoValue && !isValidAccountNo(accountNoValue)) {
-    return NextResponse.json({ error: "รหัสบัญชีต้องเป็นตัวเลข 9 หลัก" }, { status: 400 });
   }
 
   const existing = await db.orm.public.ChartOfAccount.where({ code }).first();
@@ -81,7 +76,6 @@ export async function POST(req: NextRequest) {
     code,
     level,
     nameOffice: nameOffice.trim(),
-    accountNo: accountNoValue || null,
     gfmisCode: gfmis?.code ?? null,
     gfmisName: gfmis?.name ?? null,
     note: note?.trim() || null,

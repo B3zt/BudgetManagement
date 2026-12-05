@@ -13,11 +13,23 @@ export interface ChartOfAccount {
   code: string;
   level: number;
   nameOffice: string;
-  accountNo: string | null; // รหัสบัญชี 9 หลัก
   gfmisCode: string | null;
   gfmisName: string | null;
   parentId: string | null;
   isActive: boolean;
+  note: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+// รายการบัญชีภายใต้หัวข้อ (หนึ่งหัวข้อมีได้หลายรายการ)
+export interface AccountEntry {
+  id: string;
+  accountId: string;
+  accountNo: string; // รหัสบัญชี 9 หลัก
+  name: string;
+  gfmisCode: string | null;
+  gfmisName: string | null;
   note: string | null;
   createdAt: string;
   updatedAt: string;

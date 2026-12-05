@@ -23,9 +23,9 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'c6eca4a0448b1cb660fc053fccbabbbdc1b8e800148fd819f1371ccfd7916637'>;
+  StorageHashBase<'cad24b1f3011973c1311fefdb07f59ba7c6f096f244645741943cf96921ac84b'>;
 export type ExecutionHash =
-  ExecutionHashBase<'94ab7145096dddb3f977c90b01a66ea50b942e78cb26f7c5742af321db60fe31'>;
+  ExecutionHashBase<'562631543742f7ee9dccb0df4bb4957c05d0e2b50449d6691500174b7be990bc'>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -329,6 +329,19 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
+  export type public_AccountEntry = {
+    accountId: FieldOutputTypes['public']['AccountEntry']['accountId'];
+    accountNo: FieldOutputTypes['public']['AccountEntry']['accountNo'];
+    createdAt: FieldOutputTypes['public']['AccountEntry']['createdAt'];
+    gfmisCode: FieldOutputTypes['public']['AccountEntry']['gfmisCode'];
+    gfmisName: FieldOutputTypes['public']['AccountEntry']['gfmisName'];
+    id: FieldOutputTypes['public']['AccountEntry']['id'];
+    name: FieldOutputTypes['public']['AccountEntry']['name'];
+    note: FieldOutputTypes['public']['AccountEntry']['note'];
+    updatedAt: FieldOutputTypes['public']['AccountEntry']['updatedAt'];
+    account: public_ChartOfAccount;
+    readonly [RelationKeys]?: 'account';
+  };
   export type public_BudgetTransfer = {
     createdAt: FieldOutputTypes['public']['BudgetTransfer']['createdAt'];
     documentDate: FieldOutputTypes['public']['BudgetTransfer']['documentDate'];
@@ -347,7 +360,6 @@ export namespace Models {
     readonly [RelationKeys]?: 'items';
   };
   export type public_ChartOfAccount = {
-    accountNo: FieldOutputTypes['public']['ChartOfAccount']['accountNo'];
     code: FieldOutputTypes['public']['ChartOfAccount']['code'];
     createdAt: FieldOutputTypes['public']['ChartOfAccount']['createdAt'];
     gfmisCode: FieldOutputTypes['public']['ChartOfAccount']['gfmisCode'];
@@ -362,8 +374,10 @@ export namespace Models {
     children: public_ChartOfAccount[];
     disbursementEntries: public_DisbursementEntry[];
     disbursements: public_Disbursement[];
+    entries: public_AccountEntry[];
     parent: public_ChartOfAccount | null;
-    readonly [RelationKeys]?: 'children' | 'disbursementEntries' | 'disbursements' | 'parent';
+    readonly [RelationKeys]?:
+      'children' | 'disbursementEntries' | 'disbursements' | 'entries' | 'parent';
   };
   export type public_Disbursement = {
     accountId: FieldOutputTypes['public']['Disbursement']['accountId'];
@@ -416,6 +430,7 @@ export namespace Models {
 
 export declare const models: {
   public: {
+    AccountEntry: Models.public_AccountEntry;
     BudgetTransfer: Models.public_BudgetTransfer;
     ChartOfAccount: Models.public_ChartOfAccount;
     Disbursement: Models.public_Disbursement;
@@ -443,6 +458,95 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
+            readonly AccountEntry: {
+              columns: {
+                readonly accountId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly accountNo: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly gfmisCode: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly gfmisName: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly note: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'AccountEntry_accountId_idx';
+                  readonly columns: readonly ['accountId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'AccountEntry_accountNo_key';
+                  readonly columns: readonly ['accountNo'];
+                  readonly unique: true;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'AccountEntry';
+                    readonly columns: readonly ['accountId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'ChartOfAccount';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
             readonly BudgetTransfer: {
               columns: {
                 readonly createdAt: {
@@ -546,12 +650,6 @@ type ContractBase = Omit<
             };
             readonly ChartOfAccount: {
               columns: {
-                readonly accountNo: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
-                  readonly many: false;
-                };
                 readonly code: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
@@ -1020,6 +1118,10 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
+    readonly AccountEntry: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'AccountEntry';
+    };
     readonly BudgetTransfer: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'BudgetTransfer';
@@ -1049,6 +1151,83 @@ type ContractBase = Omit<
     readonly namespaces: {
       readonly public: {
         readonly models: {
+          readonly AccountEntry: {
+            readonly fields: {
+              readonly accountId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly accountNo: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly gfmisCode: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly gfmisName: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly note: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly account: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ChartOfAccount';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['accountId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'AccountEntry';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly accountId: { readonly column: 'accountId' };
+                readonly accountNo: { readonly column: 'accountNo' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly gfmisCode: { readonly column: 'gfmisCode' };
+                readonly gfmisName: { readonly column: 'gfmisName' };
+                readonly id: { readonly column: 'id' };
+                readonly name: { readonly column: 'name' };
+                readonly note: { readonly column: 'note' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
           readonly BudgetTransfer: {
             readonly fields: {
               readonly createdAt: {
@@ -1151,10 +1330,6 @@ type ContractBase = Omit<
           };
           readonly ChartOfAccount: {
             readonly fields: {
-              readonly accountNo: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
               readonly code: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -1242,6 +1417,17 @@ type ContractBase = Omit<
                   readonly targetFields: readonly ['accountId'];
                 };
               };
+              readonly entries: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'AccountEntry';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['accountId'];
+                };
+              };
               readonly parent: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
@@ -1259,7 +1445,6 @@ type ContractBase = Omit<
               readonly table: 'ChartOfAccount';
               readonly namespaceId: 'public';
               readonly fields: {
-                readonly accountNo: { readonly column: 'accountNo' };
                 readonly code: { readonly column: 'code' };
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly gfmisCode: { readonly column: 'gfmisCode' };
@@ -1610,6 +1795,43 @@ type ContractBase = Omit<
     readonly executionHash: ExecutionHash;
     readonly mutations: {
       readonly defaults: readonly [
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'AccountEntry';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'AccountEntry';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'AccountEntry';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
         {
           readonly onCreate: {
             readonly id: 'timestampNow';
