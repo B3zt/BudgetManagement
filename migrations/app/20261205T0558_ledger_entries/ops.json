@@ -1,0 +1,99 @@
+[
+  {
+    "id": "table.LedgerEntry",
+    "label": "Create table \"LedgerEntry\"",
+    "summary": "Creates table \"LedgerEntry\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "LedgerEntry"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"LedgerEntry\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"LedgerEntry\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"LedgerEntry\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"LedgerEntry\"",
+        "sql": "CREATE TABLE \"public\".\"LedgerEntry\" (\n  \"accountNo\" text,\n  \"added\" numeric(15,2) DEFAULT '0.00'::numeric(15,2) NOT NULL,\n  \"committed\" numeric(15,2) DEFAULT '0.00'::numeric(15,2) NOT NULL,\n  \"createdAt\" timestamp(3) DEFAULT (now()) NOT NULL,\n  \"description\" text NOT NULL,\n  \"docNo\" text,\n  \"entryDate\" timestamp(3) NOT NULL,\n  \"id\" text NOT NULL,\n  \"received\" numeric(15,2) DEFAULT '0.00'::numeric(15,2) NOT NULL,\n  \"reserved\" numeric(15,2) DEFAULT '0.00'::numeric(15,2) NOT NULL,\n  \"withdrawn\" numeric(15,2) DEFAULT '0.00'::numeric(15,2) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"LedgerEntry\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"LedgerEntry\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"LedgerEntry\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.LedgerEntry.LedgerEntry_entryDate_idx",
+    "label": "Create index \"LedgerEntry_entryDate_idx\" on \"LedgerEntry\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "LedgerEntry_entryDate_idx",
+        "table": "LedgerEntry"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"LedgerEntry_entryDate_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"LedgerEntry_entryDate_idx\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"LedgerEntry_entryDate_idx\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"LedgerEntry_entryDate_idx\"",
+        "sql": "CREATE INDEX \"LedgerEntry_entryDate_idx\" ON \"public\".\"LedgerEntry\" (\"entryDate\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"LedgerEntry_entryDate_idx\" exists on \"LedgerEntry\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"LedgerEntry_entryDate_idx\"",
+          "i",
+          "I",
+          "\"public\".\"LedgerEntry\"",
+          "btree",
+          "[\"entryDate\"]"
+        ]
+      }
+    ]
+  }
+]

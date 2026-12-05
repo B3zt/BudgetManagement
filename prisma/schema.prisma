@@ -181,3 +181,24 @@ model TransferItem {
 
   @@index([transferId])
 }
+
+// สมุดคุมงบประมาณ (ทะเบียนคุม) — รายการรับ/เพิ่ม/ผูกพัน/กันไว้เบิก/เบิก ต่อวัน ยอดคงเหลือคำนวณจาก รับ - เบิก
+model LedgerEntry {
+  id String @id @default(cuid())
+
+  entryDate DateTime // วัน/เดือน/ปี
+  docNo     String? // เลขที่เอกสาร
+
+  description String // รายการ
+  accountNo   String? // รหัสบัญชี 9 หลัก (เติมอัตโนมัติจากชื่อรายการ)
+
+  received  Decimal @default(0) @db.Decimal(15, 2) // รับ
+  added     Decimal @default(0) @db.Decimal(15, 2) // เพิ่ม
+  committed Decimal @default(0) @db.Decimal(15, 2) // ผูกพัน
+  reserved  Decimal @default(0) @db.Decimal(15, 2) // กันไว้เบิก
+  withdrawn Decimal @default(0) @db.Decimal(15, 2) // เบิก
+
+  createdAt DateTime @default(now())
+
+  @@index([entryDate])
+}

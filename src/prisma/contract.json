@@ -28,6 +28,10 @@
       "model": "GfmisAccount",
       "namespace": "public"
     },
+    "LedgerEntry": {
+      "model": "LedgerEntry",
+      "namespace": "public"
+    },
     "TransferItem": {
       "model": "TransferItem",
       "namespace": "public"
@@ -876,6 +880,153 @@
               "table": "GfmisAccount"
             }
           },
+          "LedgerEntry": {
+            "fields": {
+              "accountNo": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "added": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/numeric@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 15,
+                    "scale": 2
+                  }
+                }
+              },
+              "committed": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/numeric@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 15,
+                    "scale": 2
+                  }
+                }
+              },
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "description": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "docNo": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "entryDate": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamp-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "received": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/numeric@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 15,
+                    "scale": 2
+                  }
+                }
+              },
+              "reserved": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/numeric@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 15,
+                    "scale": 2
+                  }
+                }
+              },
+              "withdrawn": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/numeric@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 15,
+                    "scale": 2
+                  }
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "fields": {
+                "accountNo": {
+                  "column": "accountNo"
+                },
+                "added": {
+                  "column": "added"
+                },
+                "committed": {
+                  "column": "committed"
+                },
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "description": {
+                  "column": "description"
+                },
+                "docNo": {
+                  "column": "docNo"
+                },
+                "entryDate": {
+                  "column": "entryDate"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "received": {
+                  "column": "received"
+                },
+                "reserved": {
+                  "column": "reserved"
+                },
+                "withdrawn": {
+                  "column": "withdrawn"
+                }
+              },
+              "namespaceId": "public",
+              "table": "LedgerEntry"
+            }
+          },
           "TransferItem": {
             "fields": {
               "activity": {
@@ -1669,6 +1820,131 @@
               },
               "uniques": []
             },
+            "LedgerEntry": {
+              "columns": {
+                "accountNo": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "added": {
+                  "codecId": "pg/numeric@1",
+                  "dataType": "pg/numeric",
+                  "default": {
+                    "kind": "literal",
+                    "value": "0.00"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 15,
+                    "scale": 2
+                  }
+                },
+                "committed": {
+                  "codecId": "pg/numeric@1",
+                  "dataType": "pg/numeric",
+                  "default": {
+                    "kind": "literal",
+                    "value": "0.00"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 15,
+                    "scale": 2
+                  }
+                },
+                "createdAt": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "description": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "docNo": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "entryDate": {
+                  "codecId": "pg/timestamp-date@1",
+                  "dataType": "pg/timestamp",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "id": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "received": {
+                  "codecId": "pg/numeric@1",
+                  "dataType": "pg/numeric",
+                  "default": {
+                    "kind": "literal",
+                    "value": "0.00"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 15,
+                    "scale": 2
+                  }
+                },
+                "reserved": {
+                  "codecId": "pg/numeric@1",
+                  "dataType": "pg/numeric",
+                  "default": {
+                    "kind": "literal",
+                    "value": "0.00"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 15,
+                    "scale": 2
+                  }
+                },
+                "withdrawn": {
+                  "codecId": "pg/numeric@1",
+                  "dataType": "pg/numeric",
+                  "default": {
+                    "kind": "literal",
+                    "value": "0.00"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 15,
+                    "scale": 2
+                  }
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [
+                {
+                  "columns": [
+                    "entryDate"
+                  ],
+                  "name": "LedgerEntry_entryDate_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
+            },
             "TransferItem": {
               "columns": {
                 "activity": {
@@ -1790,10 +2066,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "cad24b1f3011973c1311fefdb07f59ba7c6f096f244645741943cf96921ac84b"
+    "storageHash": "bd51810d757a975df406b211ec807be9519836e73bed356a4ce14bd7129ffd0b"
   },
   "execution": {
-    "executionHash": "562631543742f7ee9dccb0df4bb4957c05d0e2b50449d6691500174b7be990bc",
+    "executionHash": "98e5d5046dc3aafb21fc7ba3eaedef99ff61f1e1a332d874788aab259749345d",
     "mutations": {
       "defaults": [
         {
@@ -2005,6 +2281,31 @@
           },
           "ref": {
             "entry": "GfmisAccount",
+            "field": "id",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "LedgerEntry",
+            "field": "createdAt",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "cuid2",
+            "kind": "generator"
+          },
+          "ref": {
+            "entry": "LedgerEntry",
             "field": "id",
             "namespace": "public"
           }

@@ -23,9 +23,9 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'cad24b1f3011973c1311fefdb07f59ba7c6f096f244645741943cf96921ac84b'>;
+  StorageHashBase<'bd51810d757a975df406b211ec807be9519836e73bed356a4ce14bd7129ffd0b'>;
 export type ExecutionHash =
-  ExecutionHashBase<'562631543742f7ee9dccb0df4bb4957c05d0e2b50449d6691500174b7be990bc'>;
+  ExecutionHashBase<'98e5d5046dc3aafb21fc7ba3eaedef99ff61f1e1a332d874788aab259749345d'>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -414,6 +414,20 @@ export namespace Models {
     name: FieldOutputTypes['public']['GfmisAccount']['name'];
     readonly [RelationKeys]?: never;
   };
+  export type public_LedgerEntry = {
+    accountNo: FieldOutputTypes['public']['LedgerEntry']['accountNo'];
+    added: FieldOutputTypes['public']['LedgerEntry']['added'];
+    committed: FieldOutputTypes['public']['LedgerEntry']['committed'];
+    createdAt: FieldOutputTypes['public']['LedgerEntry']['createdAt'];
+    description: FieldOutputTypes['public']['LedgerEntry']['description'];
+    docNo: FieldOutputTypes['public']['LedgerEntry']['docNo'];
+    entryDate: FieldOutputTypes['public']['LedgerEntry']['entryDate'];
+    id: FieldOutputTypes['public']['LedgerEntry']['id'];
+    received: FieldOutputTypes['public']['LedgerEntry']['received'];
+    reserved: FieldOutputTypes['public']['LedgerEntry']['reserved'];
+    withdrawn: FieldOutputTypes['public']['LedgerEntry']['withdrawn'];
+    readonly [RelationKeys]?: never;
+  };
   export type public_TransferItem = {
     activity: FieldOutputTypes['public']['TransferItem']['activity'];
     fiscalYear: FieldOutputTypes['public']['TransferItem']['fiscalYear'];
@@ -436,6 +450,7 @@ export declare const models: {
     Disbursement: Models.public_Disbursement;
     DisbursementEntry: Models.public_DisbursementEntry;
     GfmisAccount: Models.public_GfmisAccount;
+    LedgerEntry: Models.public_LedgerEntry;
     TransferItem: Models.public_TransferItem;
   };
 };
@@ -1011,6 +1026,114 @@ type ContractBase = Omit<
               ];
               foreignKeys: readonly [];
             };
+            readonly LedgerEntry: {
+              columns: {
+                readonly accountNo: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly added: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric@1', '0.00'>;
+                  };
+                  readonly typeParams: { readonly precision: 15; readonly scale: 2 };
+                  readonly many: false;
+                };
+                readonly committed: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric@1', '0.00'>;
+                  };
+                  readonly typeParams: { readonly precision: 15; readonly scale: 2 };
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly description: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly docNo: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly entryDate: {
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly received: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric@1', '0.00'>;
+                  };
+                  readonly typeParams: { readonly precision: 15; readonly scale: 2 };
+                  readonly many: false;
+                };
+                readonly reserved: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric@1', '0.00'>;
+                  };
+                  readonly typeParams: { readonly precision: 15; readonly scale: 2 };
+                  readonly many: false;
+                };
+                readonly withdrawn: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric@1', '0.00'>;
+                  };
+                  readonly typeParams: { readonly precision: 15; readonly scale: 2 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'LedgerEntry_entryDate_idx';
+                  readonly columns: readonly ['entryDate'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [];
+            };
             readonly TransferItem: {
               columns: {
                 readonly activity: {
@@ -1141,6 +1264,10 @@ type ContractBase = Omit<
     readonly GfmisAccount: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'GfmisAccount';
+    };
+    readonly LedgerEntry: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'LedgerEntry';
     };
     readonly TransferItem: {
       readonly namespace: 'public' & NamespaceId;
@@ -1682,6 +1809,100 @@ type ContractBase = Omit<
               };
             };
           };
+          readonly LedgerEntry: {
+            readonly fields: {
+              readonly accountNo: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly added: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly typeParams: { readonly precision: 15; readonly scale: 2 };
+                };
+              };
+              readonly committed: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly typeParams: { readonly precision: 15; readonly scale: 2 };
+                };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly description: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly docNo: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly entryDate: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly received: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly typeParams: { readonly precision: 15; readonly scale: 2 };
+                };
+              };
+              readonly reserved: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly typeParams: { readonly precision: 15; readonly scale: 2 };
+                };
+              };
+              readonly withdrawn: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly typeParams: { readonly precision: 15; readonly scale: 2 };
+                };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'LedgerEntry';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly accountNo: { readonly column: 'accountNo' };
+                readonly added: { readonly column: 'added' };
+                readonly committed: { readonly column: 'committed' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly description: { readonly column: 'description' };
+                readonly docNo: { readonly column: 'docNo' };
+                readonly entryDate: { readonly column: 'entryDate' };
+                readonly id: { readonly column: 'id' };
+                readonly received: { readonly column: 'received' };
+                readonly reserved: { readonly column: 'reserved' };
+                readonly withdrawn: { readonly column: 'withdrawn' };
+              };
+            };
+          };
           readonly TransferItem: {
             readonly fields: {
               readonly activity: {
@@ -1962,6 +2183,26 @@ type ContractBase = Omit<
           readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
           readonly ref: {
             readonly entry: 'GfmisAccount';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'LedgerEntry';
+            readonly field: 'createdAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'cuid2'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'LedgerEntry';
             readonly field: 'id';
             readonly namespace: 'public';
           };
