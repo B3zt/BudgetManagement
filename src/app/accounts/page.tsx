@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import AccountTree from "@/components/AccountTree";
 import AccountForm, { AccountFormValues } from "@/components/AccountForm";
 import type { AccountNode, ChartOfAccount } from "@/lib/types";
-import { buildTree, sortByCode } from "@/lib/accountUtils";
+import { buildTree, sortByCode, codeLevel } from "@/lib/accountUtils";
 
 type PanelMode = "detail" | "create-root" | "create-child" | "edit";
 
@@ -323,6 +323,15 @@ export default function AccountsPage() {
                       </div>
                     )}
                   </div>
+
+                  {codeLevel(selected.code) < 5 && (
+                    <button
+                      onClick={() => { setFormError(null); setPanelMode("create-child"); }}
+                      className="text-sm font-medium text-navy-700 hover:text-navy-900 flex items-center gap-1"
+                    >
+                      + เพิ่มรายการย่อยภายใต้หัวข้อที่ {selected.code} (ระดับ {codeLevel(selected.code) + 1})
+                    </button>
+                  )}
 
                   {children.length > 0 && (
                     <div className="bg-white rounded-md border border-line overflow-hidden">

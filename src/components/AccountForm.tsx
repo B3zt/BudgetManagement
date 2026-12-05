@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { AccountNode, ChartOfAccount, GfmisAccount } from "@/lib/types";
-import { suggestNextCode, isValidAccountCode, isValidAccountNo } from "@/lib/accountUtils";
+import { suggestNextCode, isValidAccountCode, isValidAccountNo, codeLevel } from "@/lib/accountUtils";
 
 export interface AccountFormValues {
   code: string;
@@ -130,6 +130,9 @@ export default function AccountForm({
             className="w-full font-mono text-sm rounded border border-line px-3 py-2 disabled:bg-navy-50 disabled:text-navy-300 focus:outline-none focus:ring-1 focus:ring-brass-500"
             placeholder="เช่น 1.1.1"
           />
+          {!codeError && values.code && (
+            <p className="text-xs text-navy-500 mt-1">ระดับของรายการ: {codeLevel(values.code)} (นับจากหัวข้อที่)</p>
+          )}
           {codeError && <p className="text-xs text-bad mt-1">{codeError}</p>}
         </div>
 
