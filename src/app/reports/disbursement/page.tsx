@@ -220,7 +220,7 @@ export default function DisbursementReportPage() {
                   <table className={`w-full text-sm ${!isOpen ? "hidden print:table" : ""}`}>
                       <thead>
                         <tr className="text-left text-xs text-navy-500 border-t border-line">
-                          <th className="px-4 py-2 font-medium">รหัสบัญชี</th>
+                          <th className="px-4 py-2 font-medium">หัวข้อที่</th>
                           <th className="px-4 py-2 font-medium">ชื่อบัญชี</th>
                           <th className="px-4 py-2 font-medium text-right">งบประมาณ (บาท)</th>
                           <th className="px-4 py-2 font-medium text-right">เบิกจ่ายจริง (บาท)</th>

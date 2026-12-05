@@ -32,6 +32,9 @@ model ChartOfAccount {
   // ชื่อบัญชีของสำนักงาน
   nameOffice String
 
+  // รหัสบัญชี เลข 9 หลัก (ไม่บังคับ) — ต่างจาก code ที่เป็น "หัวข้อที่" เช่น 1.1.1
+  accountNo String?
+
   // รหัสบัญชี GFMIS (เลือกจาก GfmisAccount)
   gfmisCode String?
 

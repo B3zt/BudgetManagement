@@ -22,6 +22,11 @@ export function isValidAccountCode(code: string): boolean {
   return CODE_PATTERN.test(code.trim());
 }
 
+// รหัสบัญชี: ตัวเลข 9 หลักพอดี
+export function isValidAccountNo(no: string): boolean {
+  return /^\d{9}$/.test(no.trim());
+}
+
 export function codeLevel(code: string): number {
   return code.trim().split(".").length;
 }

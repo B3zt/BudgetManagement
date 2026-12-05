@@ -201,6 +201,13 @@
           },
           "ChartOfAccount": {
             "fields": {
+              "accountNo": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "code": {
                 "nullable": false,
                 "type": {
@@ -350,6 +357,9 @@
             },
             "storage": {
               "fields": {
+                "accountNo": {
+                  "column": "accountNo"
+                },
                 "code": {
                   "column": "code"
                 },
@@ -980,6 +990,11 @@
             },
             "ChartOfAccount": {
               "columns": {
+                "accountNo": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "code": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -1543,7 +1558,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "0ce070795edd5fe0e2198bb268ac746c54de88722895165c235bec8117317fbf"
+    "storageHash": "c6eca4a0448b1cb660fc053fccbabbbdc1b8e800148fd819f1371ccfd7916637"
   },
   "execution": {
     "executionHash": "94ab7145096dddb3f977c90b01a66ea50b942e78cb26f7c5742af321db60fe31",

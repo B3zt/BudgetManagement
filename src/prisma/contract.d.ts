@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'0ce070795edd5fe0e2198bb268ac746c54de88722895165c235bec8117317fbf'>;
+  StorageHashBase<'c6eca4a0448b1cb660fc053fccbabbbdc1b8e800148fd819f1371ccfd7916637'>;
 export type ExecutionHash =
   ExecutionHashBase<'94ab7145096dddb3f977c90b01a66ea50b942e78cb26f7c5742af321db60fe31'>;
 export type ProfileHash =
@@ -347,6 +347,7 @@ export namespace Models {
     readonly [RelationKeys]?: 'items';
   };
   export type public_ChartOfAccount = {
+    accountNo: FieldOutputTypes['public']['ChartOfAccount']['accountNo'];
     code: FieldOutputTypes['public']['ChartOfAccount']['code'];
     createdAt: FieldOutputTypes['public']['ChartOfAccount']['createdAt'];
     gfmisCode: FieldOutputTypes['public']['ChartOfAccount']['gfmisCode'];
@@ -545,6 +546,12 @@ type ContractBase = Omit<
             };
             readonly ChartOfAccount: {
               columns: {
+                readonly accountNo: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
                 readonly code: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
@@ -1144,6 +1151,10 @@ type ContractBase = Omit<
           };
           readonly ChartOfAccount: {
             readonly fields: {
+              readonly accountNo: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly code: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -1248,6 +1259,7 @@ type ContractBase = Omit<
               readonly table: 'ChartOfAccount';
               readonly namespaceId: 'public';
               readonly fields: {
+                readonly accountNo: { readonly column: 'accountNo' };
                 readonly code: { readonly column: 'code' };
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly gfmisCode: { readonly column: 'gfmisCode' };

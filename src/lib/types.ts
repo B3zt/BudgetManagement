@@ -13,6 +13,7 @@ export interface ChartOfAccount {
   code: string;
   level: number;
   nameOffice: string;
+  accountNo: string | null; // รหัสบัญชี 9 หลัก
   gfmisCode: string | null;
   gfmisName: string | null;
   parentId: string | null;

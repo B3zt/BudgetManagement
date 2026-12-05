@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/prisma";
+import { isValidAccountNo } from "@/lib/accountUtils";
 
 export const dynamic = "force-dynamic";
 
@@ -15,11 +16,11 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
   return NextResponse.json({ data: account });
 }
 
-// PUT - แก้ไขข้อมูลบัญชี (ไม่อนุญาตให้แก้ไขรหัสบัญชี/ลำดับชั้น เพื่อคงความสอดคล้องของโครงสร้าง)
+// PUT - แก้ไขข้อมูลบัญชี (ไม่อนุญาตให้แก้ไขหัวข้อที่/ลำดับชั้น เพื่อคงความสอดคล้องของโครงสร้าง)
 export async function PUT(req: NextRequest, { params }: { params: { id: string } }) {
   const db = getDb();
   const body = await req.json();
-  const { nameOffice, gfmisCode, note, isActive } = body;
+  const { nameOffice, gfmisCode, note, isActive, accountNo } = body;
 
   const existing = await db.orm.public.ChartOfAccount.first({ id: params.id });
   if (!existing) {
@@ -28,6 +29,10 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 
   if (nameOffice !== undefined && !nameOffice.trim()) {
     return NextResponse.json({ error: "กรุณาระบุชื่อบัญชีของสำนักงาน" }, { status: 400 });
+  }
+
+  if (accountNo !== undefined && String(accountNo ?? "").trim() && !isValidAccountNo(String(accountNo))) {
+    return NextResponse.json({ error: "รหัสบัญชีต้องเป็นตัวเลข 9 หลัก" }, { status: 400 });
   }
 
   // GFMIS: เลือกจากตารางอ้างอิง แล้วบันทึกรหัสและชื่อควบคู่กัน (ส่งค่าว่าง = ล้างการเลือก)
@@ -48,6 +53,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
     .where({ id: params.id })
     .update({
       ...(nameOffice !== undefined && { nameOffice: nameOffice.trim() }),
+      ...(accountNo !== undefined && { accountNo: String(accountNo ?? "").trim() || null }),
       ...(gfmisData ?? {}),
       ...(note !== undefined && { note: note?.trim() || null }),
       ...(isActive !== undefined && { isActive }),

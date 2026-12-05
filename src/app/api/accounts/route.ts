@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/prisma";
-import { isValidAccountCode, codeLevel, parentCodeOf, sortByCode } from "@/lib/accountUtils";
+import { isValidAccountCode, isValidAccountNo, codeLevel, parentCodeOf, sortByCode } from "@/lib/accountUtils";
 
 export const dynamic = "force-dynamic";
 
@@ -16,11 +16,11 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   const db = getDb();
   const body = await req.json();
-  const { code, nameOffice, gfmisCode, note } = body;
+  const { code, nameOffice, gfmisCode, note, accountNo } = body;
 
   if (!code || !isValidAccountCode(code)) {
     return NextResponse.json(
-      { error: "รูปแบบรหัสบัญชีไม่ถูกต้อง (ตัวอย่างที่ถูกต้อง: 1.1.1.1.1)" },
+      { error: "รูปแบบหัวข้อที่ไม่ถูกต้อง (ตัวอย่างที่ถูกต้อง: 1.1.1.1.1)" },
       { status: 400 }
     );
   }
@@ -28,9 +28,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "กรุณาระบุชื่อบัญชีของสำนักงาน" }, { status: 400 });
   }
 
+  const accountNoValue = String(accountNo ?? "").trim();
+  if (accountNoValue && !isValidAccountNo(accountNoValue)) {
+    return NextResponse.json({ error: "รหัสบัญชีต้องเป็นตัวเลข 9 หลัก" }, { status: 400 });
+  }
+
   const existing = await db.orm.public.ChartOfAccount.where({ code }).first();
   if (existing) {
-    return NextResponse.json({ error: `รหัสบัญชี ${code} มีอยู่แล้วในระบบ` }, { status: 409 });
+    return NextResponse.json({ error: `หัวข้อที่ ${code} มีอยู่แล้วในระบบ` }, { status: 409 });
   }
 
   const level = codeLevel(code);
@@ -60,7 +65,7 @@ export async function POST(req: NextRequest) {
   }
 
   if (level > 5) {
-    return NextResponse.json({ error: "รหัสบัญชีมีความลึกเกิน 5 ระดับ" }, { status: 400 });
+    return NextResponse.json({ error: "หัวข้อที่มีความลึกเกิน 5 ระดับ" }, { status: 400 });
   }
 
   // รหัสและชื่อ GFMIS ต้องมาจากตารางอ้างอิง (เลือกจาก selection box)
@@ -76,6 +81,7 @@ export async function POST(req: NextRequest) {
     code,
     level,
     nameOffice: nameOffice.trim(),
+    accountNo: accountNoValue || null,
     gfmisCode: gfmis?.code ?? null,
     gfmisName: gfmis?.name ?? null,
     note: note?.trim() || null,
